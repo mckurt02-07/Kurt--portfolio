@@ -46,58 +46,23 @@ img {
    NAVIGATION
 ========================================= */
 
-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-    background: rgba(5, 8, 22, 0.94);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid var(--border);
-}
-
 .navbar {
-    max-width: 1200px;
-    min-height: 75px;
-    margin: auto;
-    padding: 12px 5%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 25px;
-}
-
-.logo {
-    font-size: 28px;
-    font-weight: 800;
-    color: white;
-    text-decoration: none;
-    flex-shrink: 0;
-}
-
-.logo span {
-    color: var(--cyan);
+    align-items: center;
+    padding: 12px 6%;
+    min-height: 60px;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    list-style: none;
-    gap: 25px;
+    gap: 18px;
 }
 
 .nav-links a {
-    color: var(--gray);
-    text-decoration: none;
     font-size: 14px;
-    transition: 0.3s;
-}
-
-.nav-links a:hover {
-    color: var(--cyan);
+    padding: 6px 0;
 }
 
 /* =========================================
@@ -181,30 +146,18 @@ header {
    PHOTO DE PROFIL
 ========================================= */
 
-.hero-image {
-    width: 340px;
-    height: 420px;
-    flex-shrink: 0;
-    padding: 5px;
-    border-radius: 25px;
-
-    background: linear-gradient(
-        135deg,
-        var(--primary),
-        var(--cyan)
-    );
-
-    box-shadow: 0 0 40px rgba(0, 102, 255, 0.3);
-
-    animation: floating 4s ease-in-out infinite;
+.hero-image img {
+    width: 320px;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 30px;
+    border: 3px solid #00bfff;
+    box-shadow: 0 0 25px rgba(0, 191, 255, 0.25);
+    transition: transform 0.4s ease;
 }
 
-.hero-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 21px;
+.hero-image img:hover {
+    transform: scale(1.03);
 }
 
 @keyframes floating {
@@ -861,5 +814,29 @@ footer {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px 4%;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 10px 15px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero-image img {
+        width: 240px;
+        height: 290px;
+        border-radius: 25px;
     }
 }
